@@ -25,7 +25,7 @@ SKIP_LR_RESET = "__SKIP_LR_RESET__"
 if SKIP_LR_RESET.startswith("__"):
     SKIP_LR_RESET = "0"
 
-SCRIPT_VERSION = "22.09.26v1"
+SCRIPT_VERSION = "02.10.26v1"
 
 CALIB_LR_FACTOR = 150
 CALIB_FWBW_MOT_SPEED = 300
@@ -65,7 +65,7 @@ rgb_fr = thymio.LEDS_RGB(1)
 rgb_bl = thymio.LEDS_RGB(2)
 rgb_br = thymio.LEDS_RGB(3)
 col_led = thymio.LED_COLOR()     # bottom white LED
-
+behav = thymio.BEHAVIORS()
 ground_white = [0, 0]
 ground_black = [1023, 1023]
 
@@ -248,6 +248,8 @@ def reset_previous_calibrations():
     print("previous calibration reset to factory")
 
 
+behav.enable_leds_lego_animation()
+time.sleep(0.5)
 print("script version = " + SCRIPT_VERSION)
 #print("calib mode = " + MODE)
 
@@ -543,7 +545,7 @@ while 1:
                 calib_mot_bw_state = 1
 
     elif calib_state == 15:
-        mot.set_speed(0, 0)
+        mot.set_speed(0, 0)        
         if fail_reason != "":
             print("fail reason = " + fail_reason)
             print("fail state = " + str(fail_state))
@@ -613,6 +615,7 @@ while 1:
             print("ground sensors NOT SAVED")
 
         print("calibration report end")
+        behav.disable_leds_lego_animation()
         break
 
     time.sleep(0.01)
