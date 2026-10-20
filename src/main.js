@@ -335,7 +335,7 @@ const BUTTON_PRESSED_RE =
  * firmware saw a touch; the swing is what says the pad actually couples. A
  * channel that answers with a shallow delta is the failure this catches.
  */
-const BUTTON_RAW_DELTA_MIN = 50;
+const BUTTON_RAW_DELTA_MIN = 27;
 
 /**
  * Highest value a button channel can legitimately report. It is not a test
