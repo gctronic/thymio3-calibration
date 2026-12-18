@@ -531,8 +531,8 @@ const CALIB_FIELDS = [
   { key: 'mot right', label: 'Motor right', range: [240, 270] },
   { key: 'imu scaling', label: 'IMU scaling', range: [-1000, 1000] },
   { key: 'imu offsets', label: 'IMU offsets (X, Y, Z)', range: [-600, 600] },
-  { key: 'mot forward', label: 'Motor forward', range: [7900000, 9100000] },
-  { key: 'mot backward', label: 'Motor backward', range: [7900000, 9100000] },
+  { key: 'mot forward', label: 'Motor forward', range: [8200000, 9400000] },
+  { key: 'mot backward', label: 'Motor backward', range: [8400000, 9600000] },
   {
     key: 'color calib',
     label: COLOR_CALIB_WHITE_FIRST
